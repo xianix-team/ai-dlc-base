@@ -1207,7 +1207,11 @@ Covers: git branching conventions, environment isolation, secrets management, ba
 Each template file defines the structure for its artifact type. The key templates:
 
 ### `ops/inception/intents/_template.md`
-Fields: Status, Date, Owner, **AI Risk** (Minimal / Limited / High — see template for definitions), What, Why, Success Looks Like, Assumptions, Open Questions, Out of Scope, Elaboration Sessions, Extracted Units, UAT Sign-off, Implementation Summary.
+Fields: Status, Date, Owner, **Estimate**, **Completion date**, **AI Risk** (Minimal / Limited / High — see template for definitions), What, Why, Success Looks Like, Assumptions, Open Questions, Out of Scope, Elaboration Sessions, Extracted Units, UAT Sign-off, Implementation Summary.
+
+**Estimate** is the expected effort for this intent — hours or a range such as `12–18h`. Write `Not estimated` until a delivery estimate exists. When a delivery estimate artifact names this intent, copy its bolt-estimate total here, and update it if that estimate is recalibrated.
+
+**Completion date** is the date the intent is finished. Leave the placeholder until the intent is Implemented. When it is Implemented, set this to the latest `Completed date` among the bolts that delivered it.
 
 The **AI Risk** field gates the review level required: Minimal → standard review; Limited → named engineer sign-off on ACs before elaboration and on Implementation Summary before merge; High → senior engineer approval before any elaboration begins, plus all Limited controls.
 

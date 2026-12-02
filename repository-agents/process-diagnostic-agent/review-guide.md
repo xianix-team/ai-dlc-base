@@ -110,6 +110,7 @@ Note the location each file comes from in the Artifact Log. Review the intent fi
 | **Assumptions and Open Questions** | Specific and relevant | Generic or templated | Missing or empty |
 | **Out of Scope** | Explicit list of excluded items | Vague | Missing |
 | **AI Risk classification** | Field is set to Minimal, Limited, or High; not left blank | Present but appears defaulted without thought (all intents are Minimal) | Missing entirely |
+| **Estimate and completion date** | Estimate is a stated effort (hours or a range) or an explicit "Not estimated"; completion date is a real date on an Implemented intent, or still unset while the intent is open | One of the two is filled and the other is blank | Both missing |
 | **UAT Sign-off** | Status recorded (Passed / Passed with findings / Failed / Deferred / Not required) before intent marked Implemented | Status is still Pending on an Implemented intent | Missing entirely on an Implemented intent |
 | **Implementation Summary** | Completed for Implemented intents; not filled in for open intents | Partially filled | Missing on Implemented intents, or filled prematurely |
 | **Extracted Units** | Units listed with links | Present but unlinked | Missing |

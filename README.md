@@ -51,6 +51,7 @@ Each tool loads its master rule file automatically at the start of every session
 | **Skills** | Installs individual framework skills into a bespoke delivery process without installing the full framework | `process-skills-agent/onboard.md` |
 | **Migration** | Migrates a project from the old `ai-dlc/` structure to the new methodology | `process-migration-agent/migrate.md` |
 | **Estimation** | Produces structured estimates — ballpark ranges from draft requirements (pre-sales/feasibility) or bolt-level delivery estimates from elaborated units (release planning) | `process-estimation-agent/estimate.md` |
+| **Visualization** | Shows the skills, intents, units, and bolts already in the working directory. Intents show their estimate and completion date. | `process-visualization-agent/visualize.md` |
 
 → [Detailed agent descriptions and diagrams](readme-content/agents.md)
 
@@ -136,6 +137,13 @@ Works with any project — no AI-DLC installation required. → [Full diagnostic
 3. Say: `"Read process-estimation-agent/estimate.md and follow the instructions inside it."` — select **Mode 2** when prompted.
 
 → [Full estimation guide](readme-content/estimation.md)
+
+### Seeing the work in one place
+
+1. The framework must already be installed, with intents, units, or bolts written under it.
+2. Run `npx @99x-ai-dlc/idf-installer visualization` in your project root to copy `process-visualization-agent/`.
+3. Say: `"Read process-visualization-agent/visualize.md and follow the instructions inside it."`
+4. Open `process-visualization-agent/app/index.html` in a browser and choose the project folder. The page reads the installed skills, intents, units, and bolts on your machine. Nothing is uploaded.
 
 ---
 
