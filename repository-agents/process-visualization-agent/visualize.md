@@ -75,9 +75,9 @@ Decide the values as follows, and do not overwrite a field that already holds a 
 
 **Completion date**
 
-1. If the intent status is not Implemented, write `—` unless a real date is already there. Keep an existing date.
+1. If the intent status is not Implemented, leave `YYYY-MM-DD` unless a real date is already there. Keep an existing date. Do not write `—`.
 2. If the status is Implemented, use the latest `Completed date` among the bolts named in **Bolts That Delivered This Intent**. If that table is empty, use the latest `Completed date` on the bolts linked from this intent's units.
-3. If the intent is Implemented and no bolt has a completed date, leave the field as `—` and say so. Do not invent a date.
+3. If the intent is Implemented and no bolt has a completed date, leave `YYYY-MM-DD` and say so. Do not invent a date.
 
 Show the engineer one table — intent, current estimate, proposed estimate, current completion date, proposed completion date — and write the files only after they confirm.
 
