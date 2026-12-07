@@ -19,6 +19,7 @@ Profiles mirror the flows in the base repo's [Getting Started](../README.md#gett
 | `migration` | `process-migration-agent/`, `process-onboarding-agent/`, `process-diagnostic-agent/` |
 | `skills` | `process-skills-agent/`, `process-onboarding-agent/` |
 | `estimation` | `process-estimation-agent/` |
+| `visualization` | `process-visualization-agent/` |
 
 ```sh
 npx ai-dlc-init onboarding                       # in your project root

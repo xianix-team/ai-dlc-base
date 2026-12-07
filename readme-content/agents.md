@@ -172,6 +172,23 @@ The output is a comprehensive Review Report containing: a domain-by-domain score
 
 ---
 
+### 7. Visualization Agent
+
+**What it does:** Shows the framework that is already installed in a project: the skills on disk, the intents that have been written, the units broken out of those intents, and the bolts planned to deliver them. Each intent shows the estimate and the completion date recorded on the intent itself.
+
+**Mode:** Pull — the agent reads the project's artifacts, fills any missing estimate or completion date on the intents, and the engineer opens a client-side page that reads those same files from the working directory.
+
+**When to use:** Any time the team wants a single picture of what is installed and what is planned — after elaboration, during bolt planning, or before a status conversation. It does not reconstruct how a bolt actually went; that remains the retro-time process visualization skill.
+
+**How it works:**
+- Finds the installed framework by the `ops/inception/intents/` and `skills/` folders
+- For each intent, records **Estimate** from the delivery estimate that names that intent, and **Completion date** from the latest completed bolt once the intent is Implemented. Existing values are kept unless the engineer agrees to replace them
+- Leaves the picture to `process-visualization-agent/app/index.html`, which runs entirely in the browser. The engineer chooses the project folder; the page reads skills, intents, units, and bolts locally and does not upload them
+
+**Entry point:** `process-visualization-agent/visualize.md`
+
+---
+
 ## How the Agents Work Together
 
 ```mermaid
@@ -226,6 +243,13 @@ flowchart TD
     end
 
     EA -. "After every few bolts" .-> DIAG
+
+    subgraph VIS ["Any time — Visualization Agent"]
+        direction TB
+        BOARD["Say: 'Read process-visualization-agent/visualize.md'\nSkills · Intents with estimate and completion date\nUnits · Planned bolts"]
+    end
+
+    EA -. "Artifacts exist" .-> BOARD
 ```
 
 ---
@@ -238,7 +262,7 @@ An **intent** describes what needs to be built and why, written from the user's 
 flowchart TD
     subgraph INCEPTION ["Inception ( ^ Start Here)"]
         direction TB
-        INTENT["Intent\n─────────────────\nWhat · Why · Success Looks Like\nAI Risk: Minimal / Limited / High"]
+        INTENT["Intent\n─────────────────\nWhat · Why · Success Looks Like\nEstimate · Completion date\nAI Risk: Minimal / Limited / High"]
         INTENT --> DESIGN["Design Session\nAPI surface · Data model · Architecture decisions\nProduces binding constraints for elaboration"]
         DESIGN --> ELABORATION["Mob Elaboration\nOne unit proposed per turn\nACs confirmed → Edge cases → Observability\nSign-off before any file is written"]
     end

@@ -19,6 +19,7 @@ const PROFILES = {
   migration:   ['process-migration-agent', 'process-onboarding-agent', 'process-diagnostic-agent'],
   skills:      ['process-skills-agent', 'process-onboarding-agent'],
   estimation:  ['process-estimation-agent'],
+  visualization: ['process-visualization-agent'],
 };
 
 const TRIGGERS = {
@@ -27,6 +28,7 @@ const TRIGGERS = {
   migration:  'Read process-migration-agent/migrate.md and follow the instructions inside it.',
   skills:     'Read process-skills-agent/onboard.md and follow the instructions inside it.',
   estimation: 'Read process-estimation-agent/estimate.md and follow the instructions inside it.',
+  visualization: 'Read process-visualization-agent/visualize.md and follow the instructions inside it.',
 };
 
 function printHelp() {
@@ -38,7 +40,7 @@ Usage:
 
 Profiles:
 ${Object.entries(PROFILES)
-  .map(([name, agents]) => `  ${name.padEnd(11)} -> ${agents.join(', ')}`)
+  .map(([name, agents]) => `  ${name.padEnd(13)} -> ${agents.join(', ')}`)
   .join('\n')}
 
 Options:
@@ -135,7 +137,7 @@ function main() {
   if (opts.list) {
     console.log('Available profiles:');
     for (const [name, agents] of Object.entries(PROFILES)) {
-      console.log(`  ${name.padEnd(11)} -> ${agents.join(', ')}`);
+      console.log(`  ${name.padEnd(13)} -> ${agents.join(', ')}`);
     }
     return;
   }

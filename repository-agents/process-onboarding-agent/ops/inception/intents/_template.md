@@ -3,6 +3,8 @@
 **Status:** Draft | Ready | In Elaboration | Elaborated | In Progress | Implemented | Deferred | Cancelled
 **Date:** YYYY-MM-DD
 **Owner:** [Engineer name]
+**Estimate:** [expected hours or range, or "Not estimated"]
+**Completion date:** YYYY-MM-DD
 **AI Risk:** Minimal | Limited | High
 
 > **AI Risk definitions:**

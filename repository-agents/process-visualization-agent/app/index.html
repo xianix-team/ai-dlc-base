@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery board — 99x Intent Delivery Framework</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">99x Intent Delivery Framework</p>
+      <h1>Delivery board</h1>
+    </div>
+    <label class="open">
+      Open working directory
+      <input id="picker" type="file" webkitdirectory directory multiple>
+    </label>
+  </header>
+
+  <p id="source" class="source">Choose the project folder. The board reads the installed skills, intents, units, and bolts on this machine. Nothing is uploaded.</p>
+
+  <section id="summary" class="summary" hidden></section>
+
+  <div id="switcher" class="switcher" hidden>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab" role="tab" id="tab-skills" aria-selected="false" data-view="skills">Skills</button>
+      <button type="button" class="tab" role="tab" id="tab-intents" aria-selected="true" data-view="intents">Intents</button>
+      <button type="button" class="tab" role="tab" id="tab-units" aria-selected="false" data-view="units">Units</button>
+      <button type="button" class="tab" role="tab" id="tab-bolts" aria-selected="false" data-view="bolts">Bolts</button>
+    </div>
+    <label class="filter">
+      <span class="filter-label">Filter</span>
+      <input id="filter" type="search" placeholder="Name or status">
+    </label>
+  </div>
+
+  <main id="board" class="board"></main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -940,7 +940,7 @@ Copy this file verbatim from `process-onboarding-agent/skills/design-session.md`
 
 The UAT skill runs when all units under an intent are marked Done. It generates a plain-language demo script from the acceptance criteria of every unit under the intent, guides the engineer through a stakeholder validation session, and records the outcome in the intent file's UAT Sign-off section.
 
-The engineer chooses one of three paths: conduct UAT now (the AI walks through the script step by step and records pass/fail per step), defer UAT to a later date (recorded with a revisit date, intent can still close as Implemented), or mark UAT as not required (a reason must be stated). All three choices are recorded. The intent status cannot move to Implemented without a UAT Sign-off entry.
+The engineer chooses one of three paths: conduct UAT now (the AI walks through the script step by step and records pass/fail per step), defer UAT to a later date (recorded with a revisit date, intent can still close as Implemented), or mark UAT as not required (a reason must be stated). All three choices are recorded. The intent status cannot move to Implemented without a UAT Sign-off entry. When the engineer agrees to close the intent, set **Completion date** to the latest bolt `Completed date`, or leave `YYYY-MM-DD` if no bolt has one.
 
 Any UAT failure automatically creates a draft unit in the backlog for the engineer to confirm.
 
@@ -1207,7 +1207,11 @@ Covers: git branching conventions, environment isolation, secrets management, ba
 Each template file defines the structure for its artifact type. The key templates:
 
 ### `ops/inception/intents/_template.md`
-Fields: Status, Date, Owner, **AI Risk** (Minimal / Limited / High — see template for definitions), What, Why, Success Looks Like, Assumptions, Open Questions, Out of Scope, Elaboration Sessions, Extracted Units, UAT Sign-off, Implementation Summary.
+Fields: Status, Date, Owner, **Estimate**, **Completion date**, **AI Risk** (Minimal / Limited / High — see template for definitions), What, Why, Success Looks Like, Assumptions, Open Questions, Out of Scope, Elaboration Sessions, Extracted Units, UAT Sign-off, Implementation Summary.
+
+**Estimate** is the expected effort for this intent — hours or a range such as `12–18h`. Write `Not estimated` until a delivery estimate exists. When a delivery estimate artifact names this intent, copy its bolt-estimate total here, and update it if that estimate is recalibrated.
+
+**Completion date** is the date the intent is finished. Leave `YYYY-MM-DD` until the intent is Implemented. When it is Implemented, set this to the latest `Completed date` among the bolts that delivered it. If no bolt has a completed date, leave `YYYY-MM-DD` and say so. Do not invent a date, and do not write `—`.
 
 The **AI Risk** field gates the review level required: Minimal → standard review; Limited → named engineer sign-off on ACs before elaboration and on Implementation Summary before merge; High → senior engineer approval before any elaboration begins, plus all Limited controls.
 
@@ -1220,8 +1224,9 @@ The **Implementation Summary** section is written by the AI once all units under
 
 When the last unit of an intent is confirmed done, the AI must:
 1. Set the intent status to **Implemented**
-2. Write the Implementation Summary by reading the elaboration session files, unit files, and bolt retros for this intent
-3. Ask the engineer to review the summary before closing the intent
+2. Set **Completion date** to the latest `Completed date` among the bolts that delivered this intent. If none of those bolts has a completed date, leave `YYYY-MM-DD` and tell the engineer. Do not invent a date
+3. Write the Implementation Summary by reading the elaboration session files, unit files, and bolt retros for this intent
+4. Ask the engineer to review the summary before closing the intent
 
 The Implementation Summary is the authoritative reference for future Bolts that modify or extend this feature. Any Bolt touching a feature covered by an intent must read its Implementation Summary before elaboration begins.
 

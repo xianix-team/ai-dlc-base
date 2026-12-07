@@ -250,6 +250,11 @@ After writing the UAT section:
 - If UAT **Failed**: do not close the intent. Inform the engineer: > "The intent stays In Progress until the [N] UAT findings are resolved and UAT is re-run."
 - If UAT **Deferred** or **Not required**: the intent may be closed. Ask > "Shall I set the intent status to Implemented? The deferred UAT is recorded and can be revisited at any time."
 
+When the engineer agrees to close the intent:
+
+1. Set **Status** to Implemented.
+2. Set **Completion date** to the latest `Completed date` among the bolts named in **Bolts That Delivered This Intent**. If that table is empty or still the template row, use the latest `Completed date` on the bolts linked from **Extracted Units**. Ignore `—` and `YYYY-MM-DD`. If no bolt has a real completed date, leave `YYYY-MM-DD` and tell the engineer. Do not invent a date.
+
 Confirm completion:
 
 ```
@@ -263,5 +268,5 @@ Outcome: [what was recorded]
 New units logged: [list]
 
 [If intent is being closed:]
-Intent status → Implemented. Ready to write the Implementation Summary.
+Intent status → Implemented. Completion date → [date, or still YYYY-MM-DD]. Ready to write the Implementation Summary.
 ```

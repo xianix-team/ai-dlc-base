@@ -12,6 +12,7 @@ npx @99x-ai-dlc/idf-installer diagnostic    # process-diagnostic-agent/
 npx @99x-ai-dlc/idf-installer migration     # process-migration-agent/ + process-onboarding-agent/ + process-diagnostic-agent/
 npx @99x-ai-dlc/idf-installer skills        # process-skills-agent/ + process-onboarding-agent/
 npx @99x-ai-dlc/idf-installer estimation    # process-estimation-agent/
+npx @99x-ai-dlc/idf-installer visualization # process-visualization-agent/
 ```
 
 Then open your AI assistant and say the trigger phrase printed after the command completes.
@@ -36,6 +37,7 @@ npx @99x-ai-dlc/idf-installer --agents <name>[,<name>...] [options]
 | `migration` | `process-migration-agent/`, `process-onboarding-agent/`, `process-diagnostic-agent/` |
 | `skills` | `process-skills-agent/`, `process-onboarding-agent/` |
 | `estimation` | `process-estimation-agent/` |
+| `visualization` | `process-visualization-agent/` |
 
 ```sh
 npx @99x-ai-dlc/idf-installer onboarding
